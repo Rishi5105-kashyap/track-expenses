@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #dbeafe 100%);
+    background-attachment: fixed;
+    overflow-x: hidden; 
+    transition: background 0.3s ease;
+}
+
+/* Dark Mode Background */
+body.dark { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(100, 116, 139, 0.8); }
+.dark ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border: 2px solid transparent; background-clip: padding-box; }
+.dark ::-webkit-scrollbar-thumb:hover { background-color: rgba(148, 163, 184, 0.5); }
+
+/* Light Mode Glassmorphism */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1), 0 0 15px rgba(255, 255, 255, 0.3) inset;
+}
+.glass-sidebar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border-right: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Dark Mode Glassmorphism */
+.dark .glass-panel {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 255, 255, 0.05) inset;
+}
+.dark .glass-sidebar {
+    background: rgba(15, 23, 42, 0.85);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+textarea { resize: none; overflow: hidden; min-height: 44px; transition: border-color 0.2s, box-shadow 0.2s; }
+.colab-hover-zone { opacity: 0; transition: all 0.2s ease-in-out; transform: translateY(-5px); }
+@media (hover: hover) { .colab-hover-zone:hover { opacity: 1; transform: translateY(0); z-index: 30; } }
+/* Always show slightly on touch devices */
+@media (hover: none) { .colab-hover-zone { opacity: 0.6; transform: translateY(0); } }
+
+/* Fluent-style animations */
+.row-hover-effect { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+@media (min-width: 1024px) {
+    .row-hover-effect:hover {
+        transform: scale(1.002);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        z-index: 10;
+    }
+}
+
+.sidebar-slide { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.sidebar-overlay { transition: opacity 0.3s ease; }
+.drag-over-effect { border: 2px dashed #3b82f6 !important; background: rgba(59, 130, 246, 0.05) !important; }
+
+.fade-in { animation: fadeIn 0.6s ease-in-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
